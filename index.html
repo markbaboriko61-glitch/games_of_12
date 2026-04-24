@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Игра 1-12 (Закрой коробку)</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div id="setupScreen" class="setup-screen">
+        <h1>Настройка игры</h1>
+        <div class="setup-box">
+          <label for="playerCount">Количество игроков:</label>
+          <input type="number" id="playerCount" min="2" max="6" value="2" />
+          <button onclick="window.startGame()">Начать игру</button>
+        </div>
+      </div>
+
+      <div id="gameScreen" class="game-screen hidden">
+        <h1 id="turnInfo" class="turn-info">Ход: Игрок 1</h1>
+
+        <div class="action-area">
+          <button id="rollBtn" class="btn-roll" onclick="window.rollDice()">
+            Бросить кубики
+          </button>
+
+          <div id="choiceArea" class="choice-area hidden">
+            <h2>Выпало: <span id="diceResult" class="highlight"></span></h2>
+            <div class="buttons-row">
+              <button
+                id="sepBtn"
+                class="btn-action"
+                onclick="window.chooseSeparate()"
+              ></button>
+              <button
+                id="sumBtn"
+                class="btn-action"
+                onclick="window.chooseSum()"
+              ></button>
+              <button id="skipBtn" class="btn-skip" onclick="window.skipTurn()">
+                Пропустить ход
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="playersArea" class="players-area"></div>
+      </div>
+    </div>
+    <script src="main.js"></script>
+  </body>
+</html>
